@@ -1,0 +1,18 @@
+step,decision,affected,unit,rationale
+duplicates,none found; no rows removed,0,rows,"no duplicate timestamps, building ids, weather keys, or non-constant identical series"
+missing: all-NaN buildings,"dropped ['Rat_public_Ulysses', 'Eagle_lodging_Garland']",2,buildings,"no readings at all, nothing to label or score"
+missing: electricity gaps,"kept as NaN, no imputation",1277007,cells,NaN has no label; imputing would fabricate readings and mask faults
+coarse-resolution meters,kept; flagged (coarse_resolution; daily_resolution subset),77,buildings,"value held for most hours, so hourly detection is not meaningful"
+frozen runs,"kept; classified (frozen_class); suspect class flagged, runs >= 24 h",297045,readings,candidate stuck meters; need visual review before use as labels
+spikes,"kept; flagged (> 10x same-hour-of-week median, low-load meters excluded)",31424,readings,candidate faults; some may be real load
+low-load meters,kept; flagged (low_load_meter),31,buildings,ratio tests unreliable for near-zero meters
+zeros,kept; flagged per building (always_zero) and per hour (site-wide),1159758,readings,zeros are the label; site-wide zeros likely a metering or collection event
+weather: absent rows,reindexed to full site x hour grid,2170,site-hours,every building hour needs a weather row; absent hours become explicit NaN
+weather: trace precipitation,-1 recoded to 0 plus trace flag,12313,values,"-1 is the trace marker, not a negative amount"
+weather: precipDepth6HR,column dropped,315174,missing values,94.6% missing and redundant with 1-hour precipitation
+weather: short gaps,"causal forward fill, limit 6 h",95789,values,past-only fill avoids leaking future weather; long gaps stay NaN
+metadata: columns,"kept 8 of the original columns; dropped numberoffloors, occupants, lat, lng, sqft and unrelated fields",24,columns,mostly missing or redundant; weather joins via site_id
+metadata: primaryspaceusage,missing -> 'Unknown' category,19,buildings,keeps the building in subgroup analysis without inventing a use
+eligibility: coarse resolution,eligible but hourly_model_ok = False,76,buildings,daily or coarser readings repeated hourly cannot support hourly anomaly detection
+eligibility: empty,dropped from all outputs,2,buildings,no readings
+eligibility: dead or too short,"kept in data, excluded from modelling (< 2000 non-zero kept hours); rule-based dead-meter alert only",16,buildings,too little normal history to learn a baseline

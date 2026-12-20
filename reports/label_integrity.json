@@ -1,0 +1,9 @@
+{
+  "labelable_cells": 26372337,
+  "label0_kept": 25212579,
+  "label1_anomaly": 1159758,
+  "excluded_raw_nan": 1312095,
+  "cleaned_has_value_but_raw_nan (expect 0)": 0,
+  "values_differ_where_both_present (expect 0)": 0,
+  "overall_anomaly_rate": 0.04397630744670068
+}

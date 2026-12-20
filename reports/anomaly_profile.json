@@ -1,0 +1,7 @@
+{
+  "n_anomaly_runs": 36712,
+  "share_of_runs_single_hour": 0.48341141860971887,
+  "median_run_hours": 2.0,
+  "share_of_anomaly_hours_in_runs_ge_24h": 0.8831549340465856,
+  "share_of_anomaly_hours_in_runs_ge_168h": 0.7969403961861009
+}

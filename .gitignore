@@ -1,1 +1,3 @@
 data/raw/
+# Large raw datasets
+data/raw/*.txt

@@ -1,3 +1,8 @@
 data/raw/
 # Large raw datasets
 data/raw/*.txt
+# Generated intermediate datasets
+data/interim/*.parquet
+
+# Generated processed datasets
+data/processed/

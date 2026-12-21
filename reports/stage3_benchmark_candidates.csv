@@ -1,0 +1,8 @@
+type,hours,buildings_affected,share_of_all_labelable_hours
+zeros (current label),927062,942,0.03714
+  of which site-wide,463713,363,0.01858
+  of which unexpected,421781,852,0.0169
+  of which expected-low,41568,34,0.00167
+"near-zero, not exactly zero (< 5% of normal)",601021,437,0.02408
+spikes > 10x same-hour-of-week median,31016,109,0.00124
+suspect frozen runs (24 h or more),297045,255,0.0119
